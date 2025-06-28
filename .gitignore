@@ -1,0 +1,16 @@
+# Virtual environment
+silent_talk_venv/
+
+# Python compiled files
+__pycache__/
+*.pyc
+
+# Operating System files
+.DS_Store
+Thumbs.db
+
+# IDE-specific files (e.g., VS Code)
+.vscode/
+
+# Streamlit specific files
+.streamlit/
