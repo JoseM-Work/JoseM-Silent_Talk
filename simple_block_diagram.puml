@@ -1,0 +1,88 @@
+@startuml Silent_Talk_Simple_Block_Diagram
+
+skinparam rectangle {
+    BackgroundColor LightBlue
+    BorderColor Black
+    FontSize 12
+}
+
+skinparam database {
+    BackgroundColor LightYellow
+    BorderColor Black
+}
+
+skinparam storage {
+    BackgroundColor LightGreen
+    BorderColor Black
+}
+
+title Silent Talk - Simplified Block Diagram
+
+' Main System Blocks
+rectangle "**User Interface**" as UI {
+    rectangle "Login/Registration" as Auth
+    rectangle "Prediction Page" as Pred
+    rectangle "Admin Panel" as Admin
+}
+
+rectangle "**Application Layer**" as App {
+    rectangle "Streamlit App\n(app.py)" as Streamlit
+    rectangle "Authentication\n(auth_utils.py)" as AuthLogic
+}
+
+rectangle "**ML Pipeline**" as ML {
+    rectangle "Hand Detection\n(MediaPipe)" as HandDetect
+    rectangle "LSTM Model\n(TensorFlow)" as Model
+    rectangle "Training\n(train_model.py)" as Train
+}
+
+database "**Database**" as DB {
+    rectangle "SQLite\n(users.db)" as SQLite
+}
+
+storage "**Data Storage**" as Storage {
+    rectangle "Trained Model\n(.keras file)" as ModelFile
+    rectangle "Training Data\n(MP_Data_Landmarks)" as TrainData
+    rectangle "Metrics\n(performance_metrics/)" as Metrics
+}
+
+rectangle "**Hardware**" as HW {
+    rectangle "Webcam" as Cam
+}
+
+' Relationships
+UI --> App : user interaction
+App --> AuthLogic : authenticate
+AuthLogic --> DB : verify credentials
+App --> ML : start detection
+ML --> HW : capture video
+ML --> ModelFile : load model
+ML --> HandDetect : extract features
+HandDetect --> Model : classify gesture
+Train --> TrainData : load sequences
+Train --> ModelFile : save model
+Train --> Metrics : generate reports
+
+' Notes
+note right of UI
+    Streamlit-based web interface
+    Clean, modern design
+end note
+
+note right of ML
+    Real-time gesture recognition
+    30-frame sequences
+    37 classes (A-Z, 0-9, Hello, SPACE)
+end note
+
+note bottom of DB
+    SHA-256 password hashing
+    User session management
+end note
+
+note bottom of Storage
+    Model: 79.73% accuracy
+    LSTM: 128→64 units
+end note
+
+@enduml

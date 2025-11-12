@@ -1,0 +1,325 @@
+{
+  "timestamp": "2025-10-24 22:10:51",
+  "model_path": "models\\action_recognition_model.keras",
+  "test_samples": 74,
+  "train_samples": 1406,
+  "num_classes": 37,
+  "overall_metrics": {
+    "accuracy": 0.7972972972972973,
+    "precision_macro": 0.7107843137254901,
+    "recall_macro": 0.7318627450980392,
+    "f1_macro": 0.7035247432306255,
+    "precision_weighted": 0.822072072072072,
+    "recall_weighted": 0.7972972972972973,
+    "f1_weighted": 0.7926211926211926,
+    "mean_auc": NaN,
+    "micro_auc": 0.9887945377810242
+  },
+  "per_class_metrics": {
+    "1": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "support": 0,
+      "auc": NaN
+    },
+    "2": {
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1_score": 0.6666666666666666,
+      "support": 4,
+      "auc": 0.9964285714285714
+    },
+    "3": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 1,
+      "auc": 1.0
+    },
+    "4": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 1,
+      "auc": 1.0
+    },
+    "5": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "support": 1,
+      "auc": 1.0
+    },
+    "6": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 4,
+      "auc": 1.0
+    },
+    "7": {
+      "precision": 0.75,
+      "recall": 1.0,
+      "f1_score": 0.8571428571428571,
+      "support": 3,
+      "auc": 0.9906103286384976
+    },
+    "8": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 1,
+      "auc": 1.0
+    },
+    "9": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 3,
+      "auc": 1.0
+    },
+    "A": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 5,
+      "auc": 1.0
+    },
+    "B": {
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1_score": 0.8,
+      "support": 3,
+      "auc": 1.0
+    },
+    "C": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "support": 2,
+      "auc": 0.9861111111111112
+    },
+    "E": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 3,
+      "auc": 1.0
+    },
+    "F": {
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1_score": 0.6666666666666666,
+      "support": 2,
+      "auc": 0.9930555555555556
+    },
+    "G": {
+      "precision": 0.75,
+      "recall": 1.0,
+      "f1_score": 0.8571428571428571,
+      "support": 3,
+      "auc": 1.0
+    },
+    "H": {
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1_score": 0.6666666666666666,
+      "support": 1,
+      "auc": 1.0
+    },
+    "Hello": {
+      "precision": 0.25,
+      "recall": 0.5,
+      "f1_score": 0.3333333333333333,
+      "support": 2,
+      "auc": 0.9444444444444444
+    },
+    "J": {
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1_score": 0.6666666666666666,
+      "support": 1,
+      "auc": 1.0
+    },
+    "K": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 1,
+      "auc": 1.0
+    },
+    "L": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 2,
+      "auc": 1.0
+    },
+    "N": {
+      "precision": 1.0,
+      "recall": 0.8,
+      "f1_score": 0.888888888888889,
+      "support": 5,
+      "auc": 0.9710144927536232
+    },
+    "O": {
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "f1_score": 0.8,
+      "support": 2,
+      "auc": 1.0
+    },
+    "P": {
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1_score": 0.8,
+      "support": 3,
+      "auc": 0.9953051643192489
+    },
+    "Q": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 4,
+      "auc": 1.0
+    },
+    "R": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "support": 1,
+      "auc": 0.9726027397260274
+    },
+    "S": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 2,
+      "auc": 1.0
+    },
+    "SPACE": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "support": 2,
+      "auc": 0.9930555555555556
+    },
+    "T": {
+      "precision": 0.75,
+      "recall": 0.75,
+      "f1_score": 0.75,
+      "support": 4,
+      "auc": 0.9964285714285714
+    },
+    "U": {
+      "precision": 0.5,
+      "recall": 1.0,
+      "f1_score": 0.6666666666666666,
+      "support": 1,
+      "auc": 1.0
+    },
+    "V": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "support": 0,
+      "auc": NaN
+    },
+    "W": {
+      "precision": 0.5,
+      "recall": 0.5,
+      "f1_score": 0.5,
+      "support": 2,
+      "auc": 0.9097222222222222
+    },
+    "X": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 1,
+      "auc": 1.0
+    },
+    "Y": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 3,
+      "auc": 1.0
+    },
+    "Z": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 1,
+      "auc": 1.0
+    }
+  },
+  "confused_pairs": [
+    {
+      "true_label": "2",
+      "predicted_label": "1",
+      "confusion_rate": 0.25
+    },
+    {
+      "true_label": "2",
+      "predicted_label": "V",
+      "confusion_rate": 0.25
+    },
+    {
+      "true_label": "5",
+      "predicted_label": "Hello",
+      "confusion_rate": 1.0
+    },
+    {
+      "true_label": "B",
+      "predicted_label": "W",
+      "confusion_rate": 0.3333333333333333
+    },
+    {
+      "true_label": "C",
+      "predicted_label": "O",
+      "confusion_rate": 0.5
+    },
+    {
+      "true_label": "C",
+      "predicted_label": "U",
+      "confusion_rate": 0.5
+    },
+    {
+      "true_label": "F",
+      "predicted_label": "T",
+      "confusion_rate": 0.5
+    },
+    {
+      "true_label": "Hello",
+      "predicted_label": "V",
+      "confusion_rate": 0.5
+    },
+    {
+      "true_label": "P",
+      "predicted_label": "J",
+      "confusion_rate": 0.3333333333333333
+    },
+    {
+      "true_label": "R",
+      "predicted_label": "H",
+      "confusion_rate": 1.0
+    },
+    {
+      "true_label": "SPACE",
+      "predicted_label": "Hello",
+      "confusion_rate": 1.0
+    },
+    {
+      "true_label": "T",
+      "predicted_label": "G",
+      "confusion_rate": 0.25
+    },
+    {
+      "true_label": "W",
+      "predicted_label": "7",
+      "confusion_rate": 0.5
+    }
+  ]
+}

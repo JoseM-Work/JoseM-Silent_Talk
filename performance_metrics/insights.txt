@@ -1,0 +1,33 @@
+SIGN LANGUAGE RECOGNITION - MODEL INSIGHTS
+================================================================================
+Generated: 2025-10-24 22:10:51
+================================================================================
+
+Best Performing Class: '3' (F1: 1.0000)
+Worst Performing Class: '1' (F1: 0.0000)
+
+Classes with High Confusion (>20.0% misclassification):
+  - '5' often predicted as 'Hello' (100.0% of the time)
+  - 'R' often predicted as 'H' (100.0% of the time)
+  - 'SPACE' often predicted as 'Hello' (100.0% of the time)
+  - 'C' often predicted as 'O' (50.0% of the time)
+  - 'C' often predicted as 'U' (50.0% of the time)
+  - 'F' often predicted as 'T' (50.0% of the time)
+  - 'Hello' often predicted as 'V' (50.0% of the time)
+  - 'W' often predicted as '7' (50.0% of the time)
+  - 'B' often predicted as 'W' (33.3% of the time)
+  - 'P' often predicted as 'J' (33.3% of the time)
+
+Performance Distribution:
+  - Classes with F1 > 0.90: 14 (41.2%)
+  - Classes with F1 between 0.70-0.90: 7
+  - Classes with F1 < 0.70: 13 (38.2%)
+
+AUC Analysis:
+  - Mean AUC: nan
+  - Median AUC: nan
+  - Min AUC: nan (1)
+  - Max AUC: nan (1)
+
+Overall Model Assessment:
+  ⚠ MODERATE: Model shows moderate performance (70-80% accuracy)

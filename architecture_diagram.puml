@@ -1,0 +1,178 @@
+@startuml Silent_Talk_Architecture
+!define RECTANGLE class
+
+skinparam rectangle {
+    BackgroundColor<<UI>> LightBlue
+    BackgroundColor<<Core>> LightGreen
+    BackgroundColor<<Model>> Orange
+    BackgroundColor<<Data>> LightYellow
+    BackgroundColor<<External>> Pink
+}
+
+skinparam component {
+    BackgroundColor<<UI>> LightBlue
+    BackgroundColor<<Core>> LightGreen
+    BackgroundColor<<Model>> Orange
+    BackgroundColor<<Data>> LightYellow
+    BackgroundColor<<External>> Pink
+}
+
+title Silent Talk - Sign Language Recognition System Architecture
+
+package "Presentation Layer" {
+    [Streamlit UI\n(app.py)] <<UI>> as AppUI
+    [Login Page] <<UI>> as LoginPage
+    [Registration Page] <<UI>> as RegPage
+    [Prediction Page] <<UI>> as PredPage
+    [Admin Panel] <<UI>> as AdminPage
+}
+
+package "Authentication Layer" {
+    [Auth Utils\n(auth_utils.py)] <<Core>> as AuthUtils
+    [Session Management] <<Core>> as SessionMgmt
+    [Input Validation] <<Core>> as Validation
+}
+
+package "Database Layer" {
+    [Database Manager\n(database.py)] <<Data>> as DBManager
+    database "SQLite DB\n(users.db)" <<Data>> as SQLiteDB {
+        [users table]
+    }
+}
+
+package "Machine Learning Pipeline" {
+    rectangle "Training Pipeline" <<Model>> {
+        [Data Recording\n(record_dataset.py)] as DataRecord
+        [Image Processing\n(process_images_to_sequences.py)] as ImgProcess
+        [Model Training\n(train_model.py)] as ModelTrain
+        [Model Evaluation\n(evaluate_model.py)] as ModelEval
+    }
+    
+    rectangle "Inference Pipeline" <<Model>> {
+        [Real-time Prediction\n(predict.py)] as Predict
+        [Hand Detection] as HandDetect
+        [Gesture Classification] as GestureClass
+    }
+}
+
+package "Trained Models" <<Model>> {
+    storage "models/" as ModelsDir {
+        file "action_recognition_model.keras" as KerasModel
+    }
+}
+
+package "Datasets" <<Data>> {
+    storage "MP_Data_Landmarks/" as LandmarksData {
+        folder "A-Z, 0-9, Hello, SPACE\n(37 classes)" as Classes
+    }
+    
+    storage "performance_metrics/" as MetricsData {
+        file "confusion_matrix.png" as ConfMatrix
+        file "classification_report.txt" as ClassReport
+        file "metrics.json" as MetricsJSON
+        file "per_class_metrics.csv" as MetricsCSV
+        file "README.md" as MetricsREADME
+    }
+}
+
+package "External Libraries" <<External>> {
+    [TensorFlow/Keras] as TF
+    [MediaPipe] as MediaPipe
+    [OpenCV] as OpenCV
+    [scikit-learn] as SKLearn
+    [NumPy] as NumPy
+}
+
+package "Hardware" <<External>> {
+    [Webcam] as Webcam
+}
+
+' UI Layer Relationships
+AppUI --> LoginPage : routes to
+AppUI --> RegPage : routes to
+AppUI --> PredPage : routes to
+AppUI --> AdminPage : routes to
+
+' Authentication Flow
+LoginPage --> AuthUtils : authenticate
+RegPage --> AuthUtils : register
+AuthUtils --> Validation : validate input
+AuthUtils --> DBManager : user operations
+AppUI --> SessionMgmt : manage session
+
+' Database Operations
+DBManager --> SQLiteDB : CRUD operations
+DBManager --> [users table] : query/update
+
+' Prediction Flow
+PredPage --> Predict : start detection
+Predict --> HandDetect : extract landmarks
+HandDetect --> MediaPipe : hand tracking
+HandDetect --> OpenCV : video capture
+Predict --> Webcam : capture frames
+Predict --> GestureClass : classify sequence
+GestureClass --> KerasModel : inference
+GestureClass --> NumPy : array operations
+Predict --> TF : load model
+
+' Training Flow
+DataRecord --> Webcam : record gestures
+DataRecord --> MediaPipe : extract keypoints
+DataRecord --> LandmarksData : save sequences
+ImgProcess --> LandmarksData : load raw data
+ImgProcess --> Classes : process by class
+ModelTrain --> LandmarksData : load training data
+ModelTrain --> TF : build LSTM model
+ModelTrain --> SKLearn : train/test split
+ModelTrain --> KerasModel : save trained model
+
+' Evaluation Flow
+ModelEval --> KerasModel : load model
+ModelEval --> LandmarksData : load test data
+ModelEval --> SKLearn : compute metrics
+ModelEval --> MetricsData : save results
+ModelEval --> ConfMatrix : generate
+ModelEval --> ClassReport : generate
+ModelEval --> MetricsJSON : generate
+ModelEval --> MetricsCSV : generate
+
+' Data Flow Annotations
+note right of AppUI
+    Main entry point
+    streamlit run app.py
+end note
+
+note right of AuthUtils
+    SHA-256 password hashing
+    Username: 3-20 chars
+    Email validation
+    Password: min 6 chars
+end note
+
+note right of KerasModel
+    LSTM Architecture:
+    - Input: (30, 126)
+    - LSTM: 128 → 64 units
+    - Dense: 64 → 32 → 37
+    - Activation: softmax
+end note
+
+note right of LandmarksData
+    30-frame sequences
+    126 features per frame
+    (21 landmarks × 3 coords × 2 hands)
+end note
+
+note right of MetricsData
+    Performance: 79.73% accuracy
+    37 gesture classes
+    Confusion matrix
+    ROC curves & AUC
+end note
+
+note bottom of Webcam
+    Real-time video input
+    Hand gesture capture
+end note
+
+@enduml
